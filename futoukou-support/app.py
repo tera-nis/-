@@ -7,29 +7,40 @@ import os
 
 app = Flask(__name__)
 
-MODEL = "qwen2.5:3b"
+# Renderの環境変数
+LOCAL_AI_URL = os.environ.get("LOCAL_AI_URL", "").rstrip("/")
+BRIDGE_TOKEN = os.environ.get("BRIDGE_TOKEN", "")
+
+# 入力サイズ制限
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 
 PII_PATTERNS = [
-    # ハイフンなし電話番号
     re.compile(r'(?<!\d)0\d{9,10}(?!\d)'),
-
-    # ハイフンあり電話番号
     re.compile(r'(?<!\d)0\d{1,4}[-\s]?\d{1,4}[-\s]?\d{3,4}(?!\d)'),
-
-    # メールアドレス
     re.compile(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}'),
-
-    # 郵便番号
     re.compile(r'〒?\d{3}-?\d{4}'),
-
-    # 住所
-    re.compile(r'.*(都|道|府|県).*(市|区|町|村).*'),
-
-    re.compile(r'.*(市|区|町|村).*')
 ]
 
 def contains_personal_info(text):
     return any(pattern.search(text) for pattern in PII_PATTERNS)
+
+
+# ローカルAIへの共通接続処理
+def call_local_ai(endpoint, payload, timeout):
+    if not LOCAL_AI_URL or not BRIDGE_TOKEN:
+        raise RuntimeError("AI接続設定がありません。")
+
+    response = requests.post(
+        f"{LOCAL_AI_URL}/api/{endpoint}",
+        json=payload,
+        headers={
+            "X-Bridge-Token": BRIDGE_TOKEN
+        },
+        timeout=timeout
+    )
+
+    response.raise_for_status()
+    return response.json()
 
 
 # トップページ
@@ -44,7 +55,7 @@ def files(filename):
     return send_from_directory(".", filename)
 
 
-# 施設データの読み込み
+# 施設データ
 @app.route("/api/facilities", methods=["GET"])
 def get_facilities():
     try:
@@ -63,118 +74,80 @@ def get_facilities():
             "error": "施設データを読み込めませんでした。"
         }), 500
 
+
+# キーワード抽出
 @app.route("/api/keywords", methods=["POST"])
 def keywords():
-
     data = request.get_json(silent=True) or {}
     text = data.get("text", "")
+
+    if not isinstance(text, str):
+        return jsonify({"keywords": []}), 400
 
     if not text.strip():
         return jsonify({"keywords": []})
 
-    prompt = f"""
-あなたは施設検索用のキーワード抽出AIです。
-
-入力文から検索に使えるキーワードを3個以内で抽出してください。
-
-例
-入力:
-学校がしんどくて行けない
-
-出力:
-不登校,教育相談,居場所
-
-入力:
-{text}
-
-出力:
-"""
-
-    try:
-        response = requests.post(
-            "http://localhost:11434/api/chat",
-            json={
-                "model": MODEL,
-                "messages": [
-                    {"role": "user", "content": prompt}
-                ],
-                "stream": False
-            },
-            timeout=60
-        )
-
-        response.raise_for_status()
-
-        answer = response.json()["message"]["content"]
-
-        keywords = [
-            k.strip()
-            for k in answer.replace("\n", ",").split(",")
-            if k.strip()
-        ]
-
-        return jsonify({"keywords": keywords})
-
-    except requests.RequestException:
+    if len(text) > 2000 or contains_personal_info(text):
         return jsonify({"keywords": []})
 
-# AI相談機能
+    try:
+        result = call_local_ai(
+            "keywords",
+            {"text": text},
+            60
+        )
+
+        keywords = result.get("keywords", [])
+
+        if not isinstance(keywords, list):
+            keywords = []
+
+        return jsonify({"keywords": keywords[:3]})
+
+    except (requests.RequestException, RuntimeError, ValueError):
+        return jsonify({"keywords": []}), 503
+
+
+# AI相談
 @app.route("/api/chat", methods=["POST"])
 def chat():
-
     data = request.get_json(silent=True) or {}
     message = data.get("message", "")
 
     if not isinstance(message, str):
-        return jsonify({"error": "入力内容を確認してください。"}), 400
+        return jsonify({
+            "error": "入力内容を確認してください。"
+        }), 400
+
+    if not message.strip():
+        return jsonify({
+            "error": "相談内容を入力してください。"
+        }), 400
+
+    if len(message) > 2000:
+        return jsonify({
+            "error": "入力は2000文字以内にしてください。"
+        }), 400
 
     if contains_personal_info(message):
         return jsonify({
             "error": "個人情報を含む可能性があります。入力内容を確認してください。"
         }), 400
 
-    if not message.strip():
-        return jsonify({"error": "相談内容を入力してください。"}), 400
-
-    prompt = """
-あなたは不登校の児童生徒や保護者を支援するAIコンシェルジュです。
-
-次のルールを守って回答してください。
-
-・優しく、分かりやすい日本語で回答する
-・相手の気持ちを否定しない
-・無理に登校を勧めない
-・具体的な支援方法を提案する
-・必要に応じて学校の先生や信頼できる大人への相談を勧める
-・病気などの診断をしない
-・個人情報を尋ねない
-・危険がある場合は、信頼できる大人や適切な相談先につなぐ
-
-相談内容：
-""" + message
-
     try:
-        response = requests.post(
-            "http://localhost:11434/api/chat",
-            json={
-                "model": MODEL,
-                "messages": [
-                    {"role": "user", "content": prompt}
-                ],
-                "stream": False
-            },
-            timeout=180
+        result = call_local_ai(
+            "chat",
+            {"message": message},
+            180
         )
 
-        response.raise_for_status()
-
-        answer = response.json()["message"]["content"]
+        answer = result.get("answer", "")
 
         return jsonify({"answer": answer})
 
-    except requests.RequestException:
+    except (requests.RequestException, RuntimeError, ValueError):
         return jsonify({
-            "error": "AIとの接続に失敗しました。Ollamaが起動しているか確認してください。"
+            "error": "AIとの接続に失敗しました。PC側のAIとCloudflare Tunnelを確認してください。"
         }), 503
 
 
