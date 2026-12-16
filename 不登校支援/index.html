@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIコンシェルジュ</title>
+
+<link rel="stylesheet" href="main.css">
+
+</head>
+
+<body>
+
+<header>
+  <h1>AIコンシェルジュ</h1>
+  <p>あなたの悩みに寄り添うサポートサイト</p>
+</header>
+
+<main>
+
+<section class="welcome">
+  <h2>ひとりで悩まないでください</h2>
+  <p>
+    学校生活や勉強、人間関係などの悩みを
+    一緒に考え、あなたに合った支援を探します。
+  </p>
+</section>
+
+<section class="menu">
+  <a href="#consult">💬 AIに相談する</a>
+  <a href="#facility">🏠 支援施設を探す</a>
+  <a href="#support">📞 相談窓口について</a>
+</section>
+
+<div class="notice">
+  ⚠️ 名前・住所・電話番号・学校名などの
+  個人情報は入力しないでください。
+  個人情報の検出機能は完全ではありません。
+</div>
+
+<!-- AI相談窓口 -->
+
+<section class="consult" id="consult">
+  <h2>AI相談窓口</h2>
+
+  <p>
+    悩みや相談したいことを入力してください。
+  </p>
+<textarea id="message"
+    placeholder="例：学校に行くのが不安です。"></textarea>
+
+<button onclick="sendMessage()">メッセージを送信</button>
+
+<div id="result" class="result"></div>
+
+<p class="small-note">
+  ※入力内容はこの端末で動作するローカルAIに送信されます。個人情報は入力しないでください。
+</p>
+</section>
+
+<!-- 支援施設検索 -->
+
+
+<section class="consult" id="facility">
+  <h2>支援施設を探す</h2>
+  <p>希望する条件を選び、必要に応じて相談内容も入力してください。</p>
+
+  <div class="filter-area">
+    <h3>探したい支援の種類</h3>
+
+    
+<div class="filter-options">
+  <label>
+    <input type="checkbox" name="facilityType" value="学習支援">
+    学習支援
+  </label>
+
+  <label>
+    <input type="checkbox" name="facilityType" value="教育相談">
+    教育相談
+  </label>
+
+  <label>
+    <input type="checkbox" name="facilityType" value="居場所">
+    居場所
+  </label>
+
+  <label>
+    <input type="checkbox" name="facilityType" value="フリースクール">
+    フリースクール
+  </label>
+
+  <label>
+    <input type="checkbox" name="facilityType" value="通室・登校支援">
+    通室・登校支援
+  </label>
+
+  <label>
+    <input type="checkbox" name="facilityType" value="オンライン支援">
+    オンライン支援
+  </label>
+
+  <label>
+    <input type="checkbox" name="facilityType" value="保護者相談">
+    保護者相談
+  </label>
+
+  <label>
+    <input type="checkbox" name="facilityType" value="体験活動">
+    体験活動
+  </label>
+</div>
+
+  </div>
+
+  <div class="search-area">
+    <h3>相談内容・地域など（自由入力）</h3>
+    <textarea
+      id="facilitySearch"
+      rows="3"
+      placeholder="例：大阪市で勉強を教えてもらえる場所を探しています。">
+    </textarea>
+  </div>
+
+  <button onclick="searchFacilities()">支援施設を検索する</button>
+
+  <div id="facilityResult" class="result">
+    検索結果がここに表示されます。
+  </div>
+
+  <p class="small-note">
+    ※施設の対象・費用・利用条件は、各公式ページで確認してください。
+  </p>
+</section>
+
+
+<!-- 相談窓口 -->
+
+<section class="consult" id="support">
+  <h2>相談窓口について</h2>
+
+  <p>
+    悩みを一人で抱え込まず、身近な人や
+    公的な相談窓口に相談することも大切です。
+  </p>
+
+  <div class="facility-card">
+    <h3>学校の先生・スクールカウンセラー</h3>
+    <p>
+      学校生活や友人関係、勉強などについて
+      相談できます。
+    </p>
+  </div>
+
+  <div class="facility-card">
+    <h3>教育支援センター</h3>
+    <p>
+      不登校の児童生徒の学習や学校生活について
+      支援を行う施設です。
+    </p>
+  </div>
+
+  <div class="facility-card">
+    <h3>自治体の相談窓口</h3>
+    <p>
+      地域の教育相談や子どもに関する相談について
+      案内を受けられます。
+    </p>
+  </div>
+
+  <p class="small-note">
+    ※利用できる相談先や支援内容は地域によって異なります。
+  </p>
+</section>
+
+</main>
+
+<footer>
+  AIコンシェルジュ
+  <br>
+  あなたに合った支援を見つけるために
+</footer>
+
+<script>
+
+// 個人情報チェックと簡易案内
+
+
+// 個人情報チェックとAI相談機能
+
+async function sendMessage() {
+
+  const input = document.getElementById("message").value;
+  const result = document.getElementById("result");
+
+  if (!input.trim()) {
+    result.textContent = "相談内容を入力してください。";
+    return;
+  }
+
+  // 個人情報のチェック
+   const patterns = [
+  // ハイフンなしの電話番号
+  /(?<!\d)0\d{9,10}(?!\d)/,
+
+  // ハイフンや空白ありの電話番号
+  /(?<!\d)0\d{1,4}[-\s]?\d{1,4}[-\s]?\d{3,4}(?!\d)/,
+
+  // メールアドレス
+  /[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/,
+
+  // 郵便番号
+  /〒?\d{3}-?\d{4}/
+];
+
+  let cleaned = input;
+  let detected = false;
+
+  patterns.forEach(pattern => {
+    if (pattern.test(cleaned)) {
+      detected = true;
+      cleaned = cleaned.replace(pattern, "＊＊＊");
+    }
+  });
+
+  if (detected) {
+    result.textContent =
+      "個人情報の可能性がある情報を検出しました。\n" +
+      "伏せ字にした文章：" + cleaned +
+      "\n個人情報を含まない文章に直してから利用してください。";
+    return;
+  }
+
+  // AIに相談内容を送信
+  result.textContent = "AIが回答を考えています。少し待ってください。";
+
+  try {
+
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: input
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AIとの通信に失敗しました。");
+    }
+
+    result.textContent = data.answer;
+
+  } catch (error) {
+
+    result.textContent =
+      "エラーが発生しました。\n" +
+      error.message +
+      "\nしばらくしてからもう一度お試しください。";
+
+  }
+
+}
+
+async function getAIKeywords(text) {
+
+    if (!text.trim()) {
+        return [];
+    }
+
+    try {
+
+        const response = await fetch("/api/keywords", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                text: text
+            })
+        });
+
+        const data = await response.json();
+
+        return data.keywords || [];
+
+    } catch {
+        return [];
+    }
+}
+
+
+// 支援施設の検索機能
+
+async function searchFacilities() {
+    const input = document.getElementById("facilitySearch").value.trim();
+    const result = document.getElementById("facilityResult");
+
+    // 選択されたチェックボックスを取得
+    const selectedTypes = Array.from(
+        document.querySelectorAll('input[name="facilityType"]:checked')
+    ).map(item => item.value);
+
+    // 入力もチェックもない場合
+    if (!input && selectedTypes.length === 0) {
+        result.textContent = "条件を選ぶか、検索する言葉を入力してください。";
+        return;
+    }
+
+    result.textContent = "検索中...";
+
+    try {
+        const response = await fetch("/api/facilities");
+
+        if (!response.ok) {
+            throw new Error("施設データを取得できませんでした。");
+        }
+
+        const facilities = await response.json();
+const aiKeywords = await getAIKeywords(input);
+
+        // 施設ごとに検索
+        const matched = facilities.filter(facility => {
+           const searchable = [
+    facility.name,
+    facility.category,
+    facility.location,
+    facility.description,
+    facility.target,
+    facility.cost,
+    facility.source,
+    ...(facility.keywords || []),
+    ...(facility.support_types || [])
+].join(" ").toLowerCase();
+
+            // チェックボックスの条件
+            const facilityTypes = facility.support_types || [];
+
+const typeMatch =
+    selectedTypes.length === 0 ||
+    selectedTypes.some(type =>
+        facilityTypes.includes(type)
+    );
+
+            // 自由入力の条件
+           
+const words = [
+    ...input.toLowerCase()
+        .split(/[、。 　,]+/)
+        .filter(word => word.length >= 2),
+
+    ...aiKeywords.map(k => k.toLowerCase())
+];
+            const textMatch =
+                words.length === 0 ||
+                words.some(word => searchable.includes(word));
+
+            return typeMatch && textMatch;
+        });
+
+        result.innerHTML = "";
+
+        if (matched.length === 0) {
+            result.textContent = "条件に合う施設が見つかりませんでした。";
+            return;
+        }
+
+        const heading = document.createElement("p");
+        heading.textContent = matched.length + "件見つかりました。";
+        result.appendChild(heading);
+
+        matched.forEach(facility => {
+            const card = document.createElement("div");
+            card.className = "facility-card";
+
+            const title = document.createElement("h3");
+            title.textContent = facility.name;
+
+            const info = document.createElement("p");
+            info.textContent =
+            "種類：" + facility.category +
+            "\n所在地：" + facility.location +
+            "\n対象：" + facility.target +
+            "\n費用：" + facility.cost +
+            "\n" + facility.description;
+            card.append(title, info);
+
+            if (facility.url) {
+                const link = document.createElement("a");
+                link.textContent = "公式・参考ページを見る";
+                link.href = facility.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                card.appendChild(link);
+            }
+
+            result.appendChild(card);
+        });
+
+    } catch (error) {
+        result.textContent = "エラー：" + error.message;
+    }
+}
+
+
+
+
+</script>
+
+</body>
+</html>

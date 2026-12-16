@@ -1,0 +1,219 @@
+[
+{
+  "name": "四條畷市 フリールームなわて",
+  "category": "教育支援",
+  "location": "四條畷市",
+  "description": "不登校や教育相談に関する支援を行う施設です。",
+  "keywords": [
+    "不登校",
+    "学習",
+    "勉強",
+    "居場所",
+    "学校に行けない"
+  ],
+  "target": "公式情報を確認してください",
+  "cost": "公式情報を確認してください",
+  "url": "https://www.city.shijonawate.lg.jp/soshiki/59/",
+  "source": "四條畷市公式サイト",
+  "support_types": [
+    "教育相談",
+    "居場所"
+  ]
+},
+{
+  "name": "島本町 自立支援教室 パコ",
+  "category": "教育支援センター",
+  "location": "島本町",
+  "description": "学習やスポーツ、工作、訪問支援などを行っています。",
+  "keywords": [
+    "不登校",
+    "学習",
+    "勉強",
+    "居場所",
+    "自立支援"
+  ],
+  "target": "学校と教育センターに相談してください",
+  "cost": "公式情報を確認してください",
+  "url": "https://www.town.shimamoto.lg.jp/site/kosodate/2115.html",
+  "source": "島本町公式サイト",
+  "support_types": [
+    "学習支援",
+    "居場所",
+    "体験活動"
+  ]
+},
+{
+  "name": "泉南市教育支援センター つばさ",
+  "category": "教育支援センター",
+  "location": "泉南市",
+  "description": "学習や自由時間、行事などを通じて安心して過ごせる居場所を提供しています。",
+  "keywords": [
+    "不登校",
+    "学習",
+    "勉強",
+    "居場所",
+    "学校に行けない"
+  ],
+  "target": "泉南市立小中学校に在籍する児童生徒",
+  "cost": "公式情報を確認してください",
+  "url": "https://www.city.sennan.lg.jp/kakuka/kyouiku/sidou/tubasa/1661933677490.html",
+  "source": "泉南市公式サイト",
+  "support_types": [
+    "学習支援",
+    "居場所",
+    "体験活動"
+  ]
+},
+{
+  "name": "大東市教育支援センター ボイス",
+  "category": "教育支援センター",
+  "location": "大東市",
+  "description": "学習・生活・遊びなどの場を提供し、社会的自立に向けた支援を行っています。",
+  "keywords": [
+    "不登校",
+    "学習",
+    "勉強",
+    "居場所",
+    "学校に行けない"
+  ],
+  "target": "公式情報を確認してください",
+  "cost": "公式情報を確認してください",
+  "url": "https://ed.city.daito.osaka.jp/daito_voice/page/root",
+  "source": "大東市教育支援センター",
+  "support_types": [
+    "学習支援",
+    "居場所"
+  ]
+},
+{
+  "name": "高槻市 不登校児童生徒支援室 エスペランサ",
+  "category": "教育支援",
+  "location": "高槻市",
+  "description": "学習活動や集団活動などを通じて、不登校児童生徒を支援しています。",
+  "keywords": [
+    "不登校",
+    "学習",
+    "勉強",
+    "相談",
+    "居場所"
+  ],
+  "target": "高槻市立小中学校に在籍する児童生徒",
+  "cost": "公式情報を確認してください",
+  "url": "https://www.city.takatsuki.osaka.jp/soshiki/71/160570.html",
+  "source": "高槻市公式サイト",
+  "support_types": [
+    "学習支援",
+    "居場所"
+  ]
+},
+{
+
+  "name": "大阪府こころの健康総合センター",
+  "category": "こころの相談",
+  "location": "大阪府",
+  "description": "こころの悩みやストレス、不安などについて相談できます。",
+  "keywords": [
+    "不安",
+    "ストレス",
+    "悩み",
+    "相談",
+    "眠れない",
+    "こころ"
+  ],
+  "target": "子ども・保護者など",
+  "cost": "無料",
+  "url": "https://kokoro-osaka.jp/",
+  "source": "大阪府",
+  "support_types": [
+    "こころの相談",
+    "保護者相談"
+  ]
+},
+{
+  "name": "大阪市こども相談センター",
+  "category": "子育て相談",
+  "location": "大阪市",
+  "description": "子育てや家庭に関する相談を受け付けています。",
+  "keywords": [
+    "子育て",
+    "育児",
+    "親",
+    "家庭",
+    "保護者",
+    "相談"
+  ],
+  "target": "子ども・保護者",
+  "cost": "無料",
+  "url": "https://www.city.osaka.lg.jp/",
+  "source": "大阪市",
+  "support_types": [
+    "子育て相談",
+    "保護者相談"
+  ]
+},
+{
+  "name": "大阪府発達障がい者支援センター アクトおおさか",
+  "category": "発達相談",
+  "location": "大阪府",
+  "description": "発達障がいに関する相談や情報提供を行っています。",
+  "keywords": [
+    "発達障害",
+    "ADHD",
+    "ASD",
+    "自閉症",
+    "集中できない",
+    "落ち着かない"
+  ],
+  "target": "本人・家族・関係者",
+  "cost": "無料",
+  "url": "https://osaka-ac.jp/",
+  "source": "大阪府",
+  "support_types": [
+    "発達相談",
+    "保護者相談"
+  ]
+},
+{
+  "name": "24時間子供SOSダイヤル",
+  "category": "いじめ相談",
+  "location": "全国",
+  "description": "いじめや学校生活の悩みについて相談できる窓口です。",
+  "keywords": [
+    "いじめ",
+    "悪口",
+    "仲間外れ",
+    "人間関係",
+    "学校",
+    "相談"
+  ],
+  "target": "児童生徒・保護者",
+  "cost": "無料",
+  "url": "https://www.mext.go.jp/",
+  "source": "文部科学省",
+  "support_types": [
+    "いじめ相談",
+    "教育相談"
+  ]
+},
+{
+  "name": "大阪府若者サポートステーション",
+  "category": "進路相談",
+  "location": "大阪府",
+  "description": "進路や将来について相談できる支援機関です。",
+  "keywords": [
+    "進路",
+    "将来",
+    "進学",
+    "高校",
+    "受験",
+    "就職"
+  ],
+  "target": "若者・保護者",
+  "cost": "無料",
+  "url": "https://saposute-net.mhlw.go.jp/",
+  "source": "厚生労働省",
+  "support_types": [
+    "進路相談",
+    "保護者相談"
+  ]
+}]

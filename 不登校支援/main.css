@@ -1,0 +1,205 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f3f8fc;
+  color: #33445a;
+  line-height: 1.7;
+}
+
+header {
+  background: #4c91c9;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+main {
+  max-width: 1000px;
+  width: 95%;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.welcome {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+h2 {
+  color: #4387bd;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.menu a {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  background: white;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #397cac;
+  font-weight: bold;
+  font-size: 17px;
+  text-align: center;
+  box-shadow: 0 2px 8px #dce6ef;
+}
+
+.menu a:active {
+  background: #e6f2fc;
+}
+
+#message,
+#facilitySearch {
+  width: 100%;
+  min-height: 150px;
+  padding: 16px;
+  font-size: 16px;
+  border: 1px solid #ccd8e3;
+  border-radius: 10px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+button {
+  background: #4c91c9;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  width: 100%;
+  min-height: 55px;
+  margin-top: 12px;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  background: #397cac;
+}
+
+.result,
+#facilityResult {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  height: auto;
+  margin-top: 18px;
+  padding: 20px;
+  background: #e6f2fc;
+  color: #33445a;
+  border: 1px solid #c8dfef;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+
+.result p,
+#facilityResult p {
+  margin: 8px 0;
+}
+
+.facility-card {
+  background: white;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #dce6ef;
+}
+
+.facility-card h3 {
+  margin-top: 0;
+  color: #397cac;
+}
+
+.error {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.warning {
+  color: #a15c00;
+  font-weight: bold;
+}
+
+small {
+  line-height: 1.6;
+}
+
+
+/* 施設検索の絞り込み */
+.filter-area,
+.search-area {
+    margin: 20px 0;
+}
+
+.filter-area h3,
+.search-area h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.filter-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.filter-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #d5e4f0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.filter-options input {
+    width: 18px;
+    height: 18px;
+    accent-color: #4c91c9;
+}
+
+#facilitySearch {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    resize: vertical;
+    font-size: 16px;
+    line-height: 1.6;
+    box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+    .filter-options {
+        grid-template-columns: 1fr;
+    }
+}
